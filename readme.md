@@ -112,4 +112,4 @@ Uygulama ile ilgili sorularınız veya geri bildirimleriniz için lütfen ileti�
 
 ---
 
-Uygulama baştan sona manus destekli geliştirilmiştir. 
+Uygulama başta manus ile başlanmış sonrasında claude destekli geliştirilmiştir. 
