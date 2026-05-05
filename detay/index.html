@@ -241,6 +241,10 @@
                 <span class="result-value" id="tevkifat">-</span>
             </div>
             <div class="result-item">
+                <span class="result-label">🧾 Makbuza Esas Kesilecek Tutar (Brüt + Stopaj):</span>
+                <span class="result-value" id="makbuzaEsas">-</span>
+            </div>
+            <div class="result-item">
                 <span class="result-label">💎 Alınan Net Ücret (KDV düşümü sonrası):</span>
                 <span class="result-value" id="net">-</span>
             </div>
@@ -310,6 +314,7 @@
                 { label: '🏷️ KDV (%20)', value: data.kdv },
                 { label: '📉 Stopaj (%20)', value: data.stopaj },
                 { label: '⚖️ KDV Tevkifat (%50)', value: data.tevkifat },
+                { label: '🧾 Makbuza Esas Kesilecek Tutar', value: data.makbuzaEsas },
                 { label: '💎 Alınan Net Ücret', value: data.net },
                 { label: '🏦 Yatırılması Gereken Tutar', value: data.yatirilacak }
             ];
@@ -383,6 +388,7 @@
             const stopaj = tip === "tuzel" ? brut * 0.20 : 0;
             const tevkifat = toplam >= 12000 ? kdv * 0.50 : 0;
             const net = tip === "tuzel" ? brut - stopaj : brut;
+            const makbuzaEsas = brut + stopaj;
 
             // Yatırılması gereken tutar hesaplama
             let yatirilacak;
@@ -399,6 +405,7 @@
             document.getElementById("kdv").textContent = kdv.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
             document.getElementById("stopaj").textContent = stopaj.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
             document.getElementById("tevkifat").textContent = tevkifat.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
+            document.getElementById("makbuzaEsas").textContent = makbuzaEsas.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
             document.getElementById("net").textContent = net.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
             document.getElementById("yatirilacak").textContent = yatirilacak.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
 
@@ -406,7 +413,7 @@
             document.getElementById("results").style.display = "block";
 
             // Canvas'ı güncelle
-            drawResults({ brut, kdv, stopaj, tevkifat, net, yatirilacak, tip });
+            drawResults({ brut, kdv, stopaj, tevkifat, makbuzaEsas, net, yatirilacak, tip });
         }
 
         function terstenHesapla(tip) {
@@ -427,6 +434,7 @@
             const toplam = gercekBrut + kdv; // KDV ve stopaj toplamı
             const tevkifat = toplam >= 12000 ? kdv * 0.50 : 0;
             const net = tip === "tuzel" ? gercekBrut - stopaj : gercekBrut;
+            const makbuzaEsas = gercekBrut + stopaj;
 
             // Yatırılması gereken tutar hesaplama
             let yatirilacak;
@@ -443,6 +451,7 @@
             document.getElementById("kdv").textContent = kdv.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
             document.getElementById("stopaj").textContent = stopaj.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
             document.getElementById("tevkifat").textContent = tevkifat.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
+            document.getElementById("makbuzaEsas").textContent = makbuzaEsas.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
             document.getElementById("net").textContent = net.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
             document.getElementById("yatirilacak").textContent = yatirilacak.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
 
@@ -450,7 +459,7 @@
             document.getElementById("results").style.display = "block";
 
             // Canvas'ı güncelle
-            drawResults({ brut: gercekBrut, kdv, stopaj, tevkifat, net, yatirilacak, tip });
+            drawResults({ brut: gercekBrut, kdv, stopaj, tevkifat, makbuzaEsas, net, yatirilacak, tip });
         }
 
         function temizle() {
@@ -460,6 +469,7 @@
             document.getElementById("kdv").textContent = "-";
             document.getElementById("stopaj").textContent = "-";
             document.getElementById("tevkifat").textContent = "-";
+            document.getElementById("makbuzaEsas").textContent = "-";
             document.getElementById("net").textContent = "-";
             document.getElementById("yatirilacak").textContent = "-";
             document.getElementById("results").style.display = "none";
